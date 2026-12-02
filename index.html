@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="лутка в л корпусе — игровые задания по массивам JavaScript. Лабораторная работа №9.">
+    <title>лутка в л корпусе — Габдулисманов Алексей</title>
+    <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page page--menu">
+<canvas id="embers" class="embers" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+    <a class="brand" href="index.html" aria-label="лутка в л корпусе — на главную">
+        <img class="brand__crest" src="assets/emblem.svg" alt="">
+        <span class="brand__text">
+            <span class="brand__title">лутка в л корпусе</span>
+            <span class="brand__sub">Лабораторная работа №9 · Массивы</span>
+        </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link is-active" href="index.html" aria-current="page">Меню</a>
+        <a class="nav__link" href="task1.html">Инвентарь</a>
+        <a class="nav__link" href="task2.html">Арена</a>
+    </nav>
+
+    <div class="topbar__side">
+        <div class="gold" title="Золото героя">
+            <span class="gold__coin" aria-hidden="true"></span>
+            <span>250</span>
+        </div>
+        <button class="sound" id="soundToggle" type="button" aria-pressed="true" aria-label="Выключить звук">🔊</button>
+    </div>
+</header>
+
+<main class="app">
+    <section class="menu-hero">
+        <div class="menu-hero__body">
+            <p class="menu-kicker">✦ Лабораторная работа №9 · Массивы</p>
+            <h1 class="menu-title"><span>Лутка в</span><span>Л</span></h1>
+            <p class="menu-lead">
+                Два испытания, один герой и пятнадцать рун судьбы. Соберите снаряжение,
+                загляните в тайник, пересортируйте рюкзак — а затем выйдите на арену,
+                где числа подчиняются только циклам.
+            </p>
+
+            <div class="menu-actions">
+                <a class="btn btn--gold" href="#quests">Выбрать испытание</a>
+                <a class="btn btn--ghost" href="task1.html">Открыть рюкзак</a>
+            </div>
+
+            <div class="menu-meta">
+                <div><b>02</b> Испытания</div>
+                <div><b>08</b> Операций</div>
+                <div><b>15</b> Рун</div>
+                <div><b>IV</b> Вариант</div>
+            </div>
+        </div>
+
+        <div class="menu-hero__art">
+            <img src="assets/hero.svg" alt="Портрет героя в капюшоне с светящимся амулетом">
+        </div>
+    </section>
+
+    <section class="quest-section" id="quests">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Карта приключения</p>
+                <h2 class="section-title">Выберите испытание</h2>
+            </div>
+            <p class="section-sub">Две главы одной истории · выберите свой путь</p>
+        </div>
+
+        <div class="quest-cards">
+            <article class="panel quest-card">
+                <div class="quest-card__art">
+                    <img src="assets/chest.svg" alt="Сундук с сокровищами">
+                </div>
+                <div class="quest-card__body">
+                    <p class="quest-card__kicker">Задание I · встроенные функции</p>
+                    <h3 class="quest-card__title">Инвентарь героя</h3>
+                    <p class="quest-card__text">
+                        Восемь операций с массивами: объедините добычу, найдите тайник,
+                        продайте лишнее и наведите порядок в рюкзаке.
+                    </p>
+                    <ul class="quest-card__list">
+                        <li>concat</li>
+                        <li>splice</li>
+                        <li>sort</li>
+                        <li>reverse</li>
+                    </ul>
+                    <div class="quest-card__foot">
+                        <span class="quest-card__status"><span>●</span> Доступно</span>
+                        <a class="btn btn--sm btn--gold" href="task1.html">Войти в рюкзак</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel quest-card">
+                <div class="quest-card__art">
+                    <img src="assets/arena.svg" alt="Круг рун с двумя скрещёнными мечами">
+                </div>
+                <div class="quest-card__body">
+                    <p class="quest-card__kicker">Задание II · вариант 4</p>
+                    <h3 class="quest-card__title">Арена испытаний</h3>
+                    <p class="quest-card__text">
+                        Пятнадцать случайных рун, два испытания и ни одной встроенной
+                        функции — только циклы, условия и сила воли.
+                    </p>
+                    <ul class="quest-card__list">
+                        <li>максимум ↔ 6-й</li>
+                        <li>числа &lt; X</li>
+                        <li>отрицательные</li>
+                    </ul>
+                    <div class="quest-card__foot">
+                        <span class="quest-card__status"><span>●</span> Доступно</span>
+                        <a class="btn btn--sm btn--gold" href="task2.html">Выйти на арену</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <span class="footer__name">Габдулисманов Алексей · ИГН · WEB-программирование</span>
+    <span>Лабораторная работа №9 · <strong>Массивы JavaScript</strong></span>
+</footer>
+
+<script src="js/effects.js" defer></script>
+</body>
+</html>
