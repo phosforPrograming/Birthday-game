@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Арена испытаний — вариант 4: массивы без встроенных функций, JavaScript.">
+    <title>Арена испытаний — Габдулисманов Алексей</title>
+    <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page page--task2">
+<canvas id="embers" class="embers" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+    <a class="brand" href="index.html" aria-label="лутка в л корпусе — на главную">
+        <img class="brand__crest" src="assets/emblem.svg" alt="">
+        <span class="brand__text">
+            <span class="brand__title">лутка в л корпусе</span>
+            <span class="brand__sub">Лабораторная работа №9 · Массивы</span>
+        </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Меню</a>
+        <a class="nav__link" href="task1.html">Инвентарь</a>
+        <a class="nav__link is-active" href="task2.html" aria-current="page">Арена</a>
+    </nav>
+
+    <div class="topbar__side">
+        <div class="gold" title="Золото героя">
+            <span class="gold__coin" aria-hidden="true"></span>
+            <span>250</span>
+        </div>
+        <button class="sound" id="soundToggle" type="button" aria-pressed="true" aria-label="Выключить звук">🔊</button>
+    </div>
+</header>
+
+<main class="app">
+    <section class="page-hero">
+        <div class="page-hero__art">
+            <img src="assets/arena.svg" alt="Круг рун с двумя скрещёнными мечами">
+        </div>
+        <div class="page-hero__body">
+            <p class="eyebrow">Задание II · Вариант 4</p>
+            <h1 class="page-title">Арена испытаний</h1>
+            <p class="page-lead">
+                Пятнадцать рун выстроились в ряд. Найдите сильнейшую и обменяйте её с шестой,
+                а затем прочтите волю чисел, меньших X. Никаких встроенных функций — только циклы.
+            </p>
+            <div class="objectives">
+                <span class="objective"><b>I.</b> максимум ↔ шестой элемент</span>
+                <span class="objective"><b>II.</b> числа &lt; X · отрицательные на нечётных местах</span>
+            </div>
+            <ul class="tags" aria-label="Ограничения задания">
+                <li>без встроенных функций</li>
+                <li>только циклы</li>
+                <li>Math.random()</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="panel panel--arena" aria-labelledby="arenaTitle">
+        <header class="panel__head">
+            <div>
+                <p class="panel__eyebrow">Поле боя</p>
+                <h2 class="panel__title" id="arenaTitle">Руны судьбы</h2>
+                <p class="panel__hint">15 случайных чисел от −20 до 50. Позиции подписаны над значениями.</p>
+            </div>
+            <div class="arena__controls">
+                <button class="btn btn--gold" type="button" id="rollBtn">🎲 Бросить кости</button>
+                <button class="btn btn--ghost" type="button" id="clearBtn">Сброс</button>
+            </div>
+        </header>
+
+        <div class="rune-grid" id="arena" aria-label="Массив из 15 чисел"></div>
+
+        <div class="arena__meta">
+            <span id="arenaCaption">Массив ещё не создан · нажмите «Бросить кости»</span>
+            <span class="arena-stats" id="arenaStats"></span>
+        </div>
+
+        <div class="array-line" id="arrayLine">Массив: [ … ]</div>
+    </section>
+
+    <div class="task-grid task-grid--arena">
+        <section class="panel panel--trial" aria-labelledby="part1Title">
+            <div class="trial-head">
+                <span class="trial-num" aria-hidden="true">I</span>
+                <div>
+                    <p class="panel__eyebrow">Испытание первое</p>
+                    <h2 class="panel__title" id="part1Title">Обмен с шестым</h2>
+                </div>
+                <span class="badge" style="margin-left: auto;">обмен</span>
+            </div>
+
+            <p class="trial-text">
+                Найти <b>максимальный элемент</b> и поменять его местами с <b>шестым элементом</b> массива.
+                Шестой элемент — это ячейка №6, то есть индекс 5.
+            </p>
+
+            <div class="trial-actions">
+                <button class="btn btn--gold" type="button" id="part1Btn" disabled>Найти максимум и обменять</button>
+            </div>
+
+            <p class="trial-hint">
+                Подсказка: максимум ищется строгим сравнением — если наибольших чисел несколько,
+                обменяется <b>первое найденное</b>. Если максимум уже стоит шестым, массив не изменится.
+            </p>
+
+            <div class="verdict" id="res1" hidden aria-live="polite">
+                <p class="verdict__head">✦ Результат испытания</p>
+                <div class="stat-grid" id="res1Stats"></div>
+                <p class="verdict__array" id="res1Array"></p>
+                <p class="verdict__note" id="res1Note"></p>
+            </div>
+        </section>
+
+        <section class="panel panel--trial" aria-labelledby="part2Title">
+            <div class="trial-head">
+                <span class="trial-num" aria-hidden="true">II</span>
+                <div>
+                    <p class="panel__eyebrow">Испытание второе</p>
+                    <h2 class="panel__title" id="part2Title">Воля рун</h2>
+                </div>
+                <span class="badge badge--arcane" style="margin-left: auto;">условия</span>
+            </div>
+
+            <p class="trial-text">
+                Найти <b>количество чисел, меньших X</b>, и <b>произведение отрицательных чисел</b>,
+                стоящих на нечётных местах. Нечётные места — 1, 3, 5…, то есть индексы 0, 2, 4…
+            </p>
+
+            <div class="field" id="xField">
+                <label class="field__label" for="xInput">Порог X</label>
+                <div class="field__box">
+                    <span class="field__prefix" aria-hidden="true">X =</span>
+                    <input id="xInput" type="text" inputmode="decimal" maxlength="9" autocomplete="off"
+                           placeholder="например, 10" aria-describedby="xHint xError">
+                </div>
+                <p class="field__error" id="xError" role="alert"></p>
+                <p class="field__hint" id="xHint">Целое или дробное число от −10 000 до 10 000. Запятая и точка равнозначны.</p>
+            </div>
+
+            <div class="quick-picks" aria-label="Быстрый выбор X">
+                <button type="button" data-x="-10">−10</button>
+                <button type="button" data-x="0">0</button>
+                <button type="button" data-x="10">10</button>
+                <button type="button" data-x="25">25</button>
+                <button type="button" data-x="40">40</button>
+            </div>
+
+            <div class="trial-actions">
+                <button class="btn btn--gold" type="button" id="part2Btn" disabled>Прочитать волю рун</button>
+            </div>
+
+            <div class="verdict" id="res2" hidden aria-live="polite">
+                <p class="verdict__head">✦ Результат испытания</p>
+                <div class="stat-grid" id="res2Stats"></div>
+                <p class="verdict__array" id="res2Array"></p>
+                <p class="formula" id="res2Formula"></p>
+                <p class="verdict__note" id="res2Note"></p>
+            </div>
+
+            <div class="legend" aria-label="Обозначения на арене">
+                <span class="legend__item"><span class="swatch swatch--less"></span> меньше X</span>
+                <span class="legend__item"><span class="swatch swatch--negodd"></span> отрицательное на нечётном месте</span>
+                <span class="legend__item"><span class="swatch swatch--both"></span> оба условия</span>
+            </div>
+        </section>
+    </div>
+
+    <section class="panel panel--log" aria-labelledby="logTitle">
+        <header class="panel__head">
+            <div>
+                <p class="panel__eyebrow">Летопись</p>
+                <h2 class="panel__title" id="logTitle">Летопись испытаний</h2>
+            </div>
+            <span class="badge" id="logCount">0 / 2</span>
+        </header>
+        <div class="log" id="log" aria-live="polite">
+            <div class="log__empty" id="logEmpty">
+                <span aria-hidden="true">⚔️</span>
+                Арена ждёт. Бросьте кости, чтобы начать летопись.
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <span class="footer__name">Габдулисманов Алексей · ИГН · WEB-программирование</span>
+    <span>Задание II · <strong>вариант 4 · без встроенных функций</strong></span>
+</footer>
+
+<script src="js/effects.js" defer></script>
+<script src="js/task2.js" defer></script>
+</body>
+</html>
