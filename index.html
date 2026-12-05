@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#333">
+<title>«Ледовый» — 14 лет</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#333;color:#fff;font:16px/1.45 'Tenor Sans',Georgia,serif;display:grid;place-items:center;text-align:center}
+  .box{max-width:560px;padding:24px}
+  .hint{color:rgba(255,255,255,.65);font-size:14px;margin:14px 0 0}
+  a{color:#22d3fa}
+  .go{display:inline-block;margin:6px;padding:11px 22px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none}
+  .go:hover,.go:focus-visible{background:rgba(255,255,255,.12)}
+  [hidden]{display:none!important}
+</style>
+<script>
+/*
+  Точка входа: выбирает мобильную или ПК-версию и сразу перекидывает на неё.
+  Адрес сайта остаётся один: сами игры сразу возвращают URL к корню каталога
+  (скрипт в их <head>), поэтому ссылка на сайт всегда одна и та же.
+  Ручной выбор: ?v=pc / ?v=mobile — он остаётся в адресе (?v=…), чтобы
+  действовать и после перезагрузки; ?v=auto возвращает автоопределение.
+  Остальные параметры (?utm=…) и #hash переносятся на выбранную страницу.
+*/
+(function () {
+  'use strict';
+
+  var PC = 'pc.html';
+  var MOBILE = 'mobile.html';
+
+  /* --- выбор версии -------------------------------------------------- */
+
+  var ALIASES = {
+    pc: PC, desktop: PC, computer: PC, 'пк': PC,
+    mobile: MOBILE, mob: MOBILE, m: MOBILE, phone: MOBILE, 'тел': MOBILE, 'телефон': MOBILE
+  };
+
+  // ?v=… — явный выбор (в т.ч. для проверки с ноутбука), иначе null
+  function forcedVersion(search) {
+    var v = null;
+    try {
+      v = new URLSearchParams(search || '').get('v');
+    } catch (e) {
+      var m = /[?&]v=([^&]*)/.exec(search || '');
+      v = m ? decodeURIComponent(m[1]) : null;
+    }
+    if (!v) return null;
+    return ALIASES[String(v).trim().toLowerCase()] || null;
+  }
+
+  // Эвристика: телефоны -> мобильная, планшеты и компьютеры -> ПК-версия
+  function pickVersion(info) {
+    var ua = info.ua || '';
+    var touchPoints = info.touchPoints || 0;
+    var touch = touchPoints > 0 || !!info.coarse;
+    var shortSide = Math.min(info.screenW || 0, info.screenH || 0);
+
+    var ipad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && touchPoints > 1);
+    var android = /Android/i.test(ua);
+    var tablet = ipad || /Tablet|PlayBook|Silk|Kindle/i.test(ua) || (android && !/Mobi/i.test(ua));
+    var phone = info.uaMobile === true ||
+      /iPhone|iPod|Windows Phone|IEMobile|Opera Mini|BlackBerry|BB10|webOS|Mobi|Android.*Mobile/i.test(ua);
+
+    if (tablet && shortSide >= 700) return PC;   // iPad, крупные Android-планшеты
+    if (phone) return MOBILE;
+    if (tablet) return MOBILE;                   // маленькие планшеты
+    if (touch && shortSide > 0 && shortSide <= 600) return MOBILE; // телефон в «режиме ПК-версии»
+    return PC;
+  }
+
+  function readEnv() {
+    var nav = typeof navigator !== 'undefined' ? navigator : {};
+    var win = typeof window !== 'undefined' ? window : {};
+    var data = nav.userAgentData;
+    var coarse = false;
+    try { coarse = !!(win.matchMedia && win.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+    var sw = (win.screen && win.screen.width) || win.innerWidth || 0;
+    var sh = (win.screen && win.screen.height) || win.innerHeight || 0;
+    return {
+      ua: nav.userAgent || '',
+      uaMobile: data && typeof data.mobile === 'boolean' ? data.mobile : undefined,
+      touchPoints: nav.maxTouchPoints || nav.msMaxTouchPoints || 0,
+      coarse: coarse,
+      screenW: sw,
+      screenH: sh
+    };
+  }
+
+  /* --- переход ------------------------------------------------------- */
+
+  // Ссылка на версию остаётся внутренней: query/hash просто переносим как есть,
+  // а игра сама вернёт адрес к корню сайта (см. скрипт в pc.html / mobile.html).
+  function buildTarget(page) {
+    return page + (location.search || '') + (location.hash || '');
+  }
+
+  try {
+    var version = forcedVersion(location.search) || pickVersion(readEnv());
+    location.replace(buildTarget(version));
+  } catch (e) {
+    /* если что-то запретило переход — ниже появятся кнопки ручного выбора */
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="box">
+    <div>«Ледовый» — 14 лет</div>
+    <p class="hint">Определяем устройство…</p>
+    <p id="fb" hidden>
+      <a class="go" href="pc.html">Версия для ПК</a>
+      <a class="go" href="mobile.html">Версия для телефона</a>
+    </p>
+    <noscript>
+      <p style="margin-top:14px">
+        <a class="go" href="pc.html">Версия для ПК</a>
+        <a class="go" href="mobile.html">Версия для телефона</a>
+      </p>
+    </noscript>
+  </div>
+  <script>
+    /* переход не удался (или его отменили) — показываем ручной выбор */
+    setTimeout(function () {
+      var fb = document.getElementById('fb');
+      if (fb) fb.hidden = false;
+    }, 900);
+  </script>
+</body>
+</html>
